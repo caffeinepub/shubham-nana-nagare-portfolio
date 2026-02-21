@@ -1,0 +1,233 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add Gallery section with photo display",
+  "requirements": [
+    {
+      "id": "REQ-29",
+      "summary": "Register Gallery route at /gallery in TanStack Router",
+      "acceptanceCriteria": [
+        "Gallery route is registered at /gallery path",
+        "Route is accessible via navigation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a new route configuration for /gallery path that renders the GalleryPage component. Follow the existing TanStack Router pattern used for other routes (home, about, skills, projects, experience, vision, chat, contact). Import GalleryPage from frontend/src/pages/GalleryPage.tsx and register the route in the router configuration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-30",
+      "summary": "Add Gallery navigation link to Navbar",
+      "acceptanceCriteria": [
+        "Gallery link appears in navbar between existing menu items",
+        "Link highlights when Gallery page is active",
+        "Mobile hamburger menu includes Gallery link"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Navbar.tsx",
+          "operation": "modify",
+          "description": "Add a Gallery navigation link using TanStack Router Link component. Position it between existing menu items (e.g., between Projects and Experience). Apply the same active route highlighting logic that exists for other links. Ensure the link appears in both desktop navigation and mobile hamburger menu with consistent styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-31",
+      "summary": "Create GalleryPage component",
+      "acceptanceCriteria": [
+        "GalleryPage component is created",
+        "Page loads without errors when navigating to /gallery"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/GalleryPage.tsx",
+          "operation": "create",
+          "description": "Create a new page component that renders the Gallery section. Follow the pattern established by other page components (e.g., AboutPage, ProjectsPage, SkillsPage). Import and render the Gallery section component from frontend/src/components/sections/Gallery.tsx. Use consistent page structure and styling with the rest of the portfolio."
+        }
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "summary": "Create Gallery section with responsive photo grid",
+      "acceptanceCriteria": [
+        "Gallery displays all 30 photos from frontend/public/assets/generated",
+        "Grid layout is responsive (adjusts columns based on screen size)",
+        "Photos use glassmorphism card styling consistent with portfolio design",
+        "Hover effects include neon glow or scale animations",
+        "Images load correctly from the assets directory",
+        "Layout works on mobile, tablet, and desktop"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/Gallery.tsx",
+          "operation": "create",
+          "description": "Create a Gallery section component that displays 30 photos in a responsive grid layout. Use glassmorphism card styling with backdrop-blur effects matching the existing portfolio design (dark theme #0f172a background, neon cyan accents from existing components). Implement hover animations with neon glow or scale transforms consistent with other interactive elements. Reference all 30 image files from frontend/public/assets/generated/gallery-1.jpeg through frontend/public/assets/generated/gallery-30.jpeg. Create a responsive grid that adjusts columns based on screen size (e.g., 1 column on mobile, 2-3 on tablet, 3-4 on desktop). Apply fade-in animations on mount similar to other section components."
+        }
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "summary": "Store gallery photos in assets directory",
+      "acceptanceCriteria": [
+        "All 30 photos are stored in frontend/public/assets/generated",
+        "Files are named sequentially (gallery-1.jpeg to gallery-30.jpeg)",
+        "Gallery component references these files correctly"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/gallery-1.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-1.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-2.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-2.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-3.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-3.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-4.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-4.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-5.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-5.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-6.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-6.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-7.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-7.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-8.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-8.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-9.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-9.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-10.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-10.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-11.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-11.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-12.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-12.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-13.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-13.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-14.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-14.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-15.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-15.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-16.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-16.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-17.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-17.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-18.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-18.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-19.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-19.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-20.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-20.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-21.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-21.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-22.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-22.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-23.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-23.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-24.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-24.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-25.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-25.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-26.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-26.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-27.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-27.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-28.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-28.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-29.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-29.jpeg"
+        },
+        {
+          "path": "frontend/public/assets/generated/gallery-30.jpeg",
+          "operation": "create",
+          "description": "Copy the uploaded photo to frontend/public/assets/generated/gallery-30.jpeg"
+        }
+      ]
+    }
+  ]
+}

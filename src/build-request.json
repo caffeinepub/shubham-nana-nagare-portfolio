@@ -1,0 +1,100 @@
+{
+  "kind": "build_request",
+  "title": "Add Gallery section with photo display",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-29",
+      "text": "Create a new Gallery route at /gallery in the TanStack Router configuration in frontend/src/App.tsx",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Gallery route is registered at /gallery path",
+        "Route is accessible via navigation"
+      ]
+    },
+    {
+      "id": "REQ-30",
+      "text": "Add a 'Gallery' link to the Navbar component in frontend/src/components/Navbar.tsx that navigates to /gallery route",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Gallery link appears in navbar between existing menu items",
+        "Link highlights when Gallery page is active",
+        "Mobile hamburger menu includes Gallery link"
+      ]
+    },
+    {
+      "id": "REQ-31",
+      "text": "Create a new GalleryPage component at frontend/src/pages/GalleryPage.tsx that renders a Gallery section component",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ]
+      },
+      "acceptanceCriteria": [
+        "GalleryPage component is created",
+        "Page loads without errors when navigating to /gallery"
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "text": "Create a Gallery section component at frontend/src/components/sections/Gallery.tsx that displays the 30 uploaded photos in a responsive grid layout with glassmorphism cards, matching the existing portfolio design theme with neon cyan accents and animations on hover",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Gallery displays all 30 photos from frontend/public/assets/generated",
+        "Grid layout is responsive (adjusts columns based on screen size)",
+        "Photos use glassmorphism card styling consistent with portfolio design",
+        "Hover effects include neon glow or scale animations",
+        "Images load correctly from the assets directory",
+        "Layout works on mobile, tablet, and desktop"
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "text": "Copy all 30 uploaded photos to frontend/public/assets/generated directory with standardized naming (gallery-1.jpeg through gallery-30.jpeg) and reference them in the Gallery component",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All 30 photos are stored in frontend/public/assets/generated",
+        "Files are named sequentially (gallery-1.jpeg to gallery-30.jpeg)",
+        "Gallery component references these files correctly"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use existing glassmorphism and neon styling patterns from the portfolio",
+    "Maintain consistency with the dark theme (#0f172a background)",
+    "Follow the established TanStack Router navigation pattern",
+    "Do not modify read-only UI component sources in frontend/src/components/ui"
+  ],
+  "nonGoals": [
+    "Image upload functionality from the UI",
+    "Image deletion or editing features",
+    "Backend storage for images",
+    "Image filtering or search functionality",
+    "Lightbox or modal view for images"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
